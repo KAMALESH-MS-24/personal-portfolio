@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Dev<span>Portfolio</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Building Digital Experiences <br>With <span>Precision & Style</span></h1>
+            <p>Hi, I'm a passionate Web Developer focused on crafting clean, responsive, and user-friendly websites.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+        
+        <div class="hero-image-container">
+            <div class="hero-image">
+                <img id="portfolio-img" src="profile-photo.jpg.jpeg" alt="Professional Portrait">
+            </div>
+            <label for="image-picker" class="upload-btn">
+                <i class="fa-solid fa-camera"></i> Change Photo
+            </label>
+            <input type="file" id="image-picker" accept="image/*" style="display: none;">
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="section-title">
+            <h2>About Me</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="about-container">
+            <div class="about-box">
+                <h3><i class="fa-solid fa-user"></i> Background</h3>
+                <p>Naan ippo <strong>St. Joseph's College of Engineering</strong>-la padichuttu irukken. I am a detail-oriented web developer who loves turning complex problems into elegant, robust code. I thrive on learning new technologies and continuously perfecting my craft.</p>
+            </div>
+            <div class="about-box">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                <p><strong>B.E. in Computer Science and Engineering (CSE)</strong><br>St. Joseph's College of Engineering (2022 - 2026)</p>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 1rem 0;">
+                <p><strong>Higher Secondary Schooling (12th)</strong><br>District Government Model School</p>
+            </div>
+            <div class="about-box">
+                <h3><i class="fa-solid fa-briefcase"></i> Experience</h3>
+                <p><strong>Web Developer Intern</strong><br>Tech Studios (6 Months)<br>Assisted in building responsive UI components and optimizing web performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="section-title">
+            <h2>My Core Skills</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card"><i class="fa-solid fa-code"></i> <h3>C Programming</h3></div>
+            <div class="skill-card"><i class="fa-solid fa-terminal"></i> <h3>C++</h3></div>
+            <div class="skill-card"><i class="fa-brands fa-python"></i> <h3>Python</h3></div>
+            <div class="skill-card"><i class="fa-brands fa-java"></i> <h3>Java</h3></div>
+            <div class="skill-card"><i class="fa-brands fa-html5"></i> <h3>HTML5</h3></div>
+            <div class="skill-card"><i class="fa-brands fa-css3-alt"></i> <h3>CSS3</h3></div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="section-title">
+            <h2>Featured Projects</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                <h3>Digital Stopwatch</h3>
+                <p>A highly accurate digital stopwatch web application with Start, Pause, and Lap tracking capabilities, built using pure JavaScript.</p>
+                <span class="tech-tag">HTML5</span> <span class="tech-tag">CSS3</span> <span class="tech-tag">JavaScript</span>
+            </div>
+            <div class="project-card">
+                <div class="project-icon"><i class="fa-solid fa-compass"></i></div>
+                <h3>Navigation in Web Development</h3>
+                <p>An advanced dynamic sidebar and navbar layout focusing on seamless animations, sticky behaviors, and complete mobile responsiveness.</p>
+                <span class="tech-tag">CSS Grid/Flexbox</span> <span class="tech-tag">JS Animation</span>
+            </div>
+            <div class="project-card upcoming-project">
+                <div class="project-icon"><i class="fa-solid fa-circle-plus"></i></div>
+                <h3>More Projects Coming Soon</h3>
+                <p>Currently working on new full-stack web applications and backend solutions. Stay tuned for exciting updates!</p>
+                <span class="tech-tag">Python</span> <span class="tech-tag">Java</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Personal Portfolio. Designed for Task-04.</p>
+    </footer>
+
+    <script>
+        const imagePicker = document.getElementById('image-picker');
+        const portfolioImg = document.getElementById('portfolio-img');
+
+        imagePicker.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    portfolioImg.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+</html>
